@@ -1,2 +1,2 @@
 # samantha-resume
-Resume to share via vercel
+Samantha Fernandes - May 2026
