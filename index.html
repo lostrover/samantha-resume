@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samantha Fernandes — HR Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f7f7f9;
+  --text: #1a1a2e;
+  --text-muted: #6e6e80;
+  --accent: #c0392b;
+  --accent-hover: #a93226;
+  --accent-soft: rgba(192,57,43,.07);
+  --border: #eaeaef;
+  --card-shadow: 0 1px 3px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.045);
+  --radius: 16px;
+  --nav-h: 68px;
+  --max-w: 1080px;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ── NAVBAR ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 clamp(20px, 4vw, 48px);
+  transition: box-shadow .3s;
+}
+.nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 1.3rem; color: var(--accent);
+}
+.nav-links { margin-left: auto; display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  font-size: .85rem; font-weight: 500; color: var(--text-muted);
+  transition: color .2s; position: relative;
+}
+.nav-links a::after {
+  content:''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px; background: var(--accent); transition: width .25s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-cta {
+  margin-left: 24px; padding: 8px 20px; border-radius: 8px;
+  background: var(--accent); color: #fff !important;
+  font-weight: 600; font-size: .82rem; transition: background .2s, transform .2s;
+}
+.nav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.nav-cta::after { display: none !important; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; margin-left: auto; z-index: 110; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all .3s; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: calc(var(--nav-h) + 40px) clamp(20px, 5vw, 60px) 60px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(192,57,43,.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner { max-width: var(--max-w); margin: 0 auto; width: 100%; }
+.hero-tag {
+  display: inline-block; font-size: .78rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 18px; animation: fadeUp .6s ease both;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 700;
+  line-height: 1.1; margin-bottom: 20px; animation: fadeUp .6s .1s ease both;
+}
+.hero h1 span { display: block; }
+.hero-sub {
+  font-size: 1.1rem; color: var(--text-muted); max-width: 560px;
+  line-height: 1.8; font-weight: 300; animation: fadeUp .6s .2s ease both;
+}
+.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; animation: fadeUp .6s .3s ease both; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px; border-radius: 10px; background: var(--accent);
+  color: #fff; font-weight: 600; font-size: .9rem; transition: background .2s, transform .15s;
+}
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px; border-radius: 10px; border: 1.5px solid var(--border);
+  font-weight: 600; font-size: .9rem; color: var(--text); transition: border-color .2s, transform .15s;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.hero-stats { display: flex; gap: 48px; margin-top: 56px; animation: fadeUp .6s .4s ease both; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.stat-label { font-size: .78rem; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(22px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── SECTIONS ── */
+.section { padding: 80px clamp(20px, 5vw, 60px); }
+.section:nth-child(even) { background: var(--bg-alt); }
+.section-inner { max-width: var(--max-w); margin: 0 auto; }
+.section-tag { font-size: .75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; margin-bottom: 40px;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* ── ABOUT ── */
+.about-text { font-size: 1.05rem; color: var(--text-muted); line-height: 1.9; max-width: 720px; margin-bottom: 36px; }
+.about-text strong { color: var(--text); font-weight: 600; }
+.stack-label { font-size: .78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text); margin-bottom: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+.tag { padding: 7px 16px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: .82rem; font-weight: 600; transition: transform .2s; }
+.tag:hover { transform: translateY(-2px); }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.info-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; align-items: flex-start; gap: 14px; transition: box-shadow .25s; }
+.section:nth-child(even) .info-card { background: #fff; }
+.info-card:hover { box-shadow: var(--card-shadow); }
+.info-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+.info-label { font-size: .72rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: .5px; }
+.info-value { font-size: .92rem; font-weight: 600; margin-top: 2px; }
+
+/* ── EXPERIENCE ── */
+.exp-card {
+  position: relative; background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 32px 34px; margin-bottom: 24px;
+  cursor: pointer; transition: box-shadow .25s, border-color .25s;
+}
+.section:nth-child(even) .exp-card { background: #fff; }
+.exp-card:hover { box-shadow: var(--card-shadow); border-color: var(--accent); }
+.exp-card .icon-circle {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft);
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+}
+.exp-top { display: flex; align-items: flex-start; gap: 18px; }
+.exp-role { font-weight: 700; font-size: 1.05rem; }
+.exp-meta { font-size: .88rem; color: var(--accent); font-weight: 500; margin-top: 2px; }
+.exp-date {
+  margin-left: auto; font-size: .8rem; font-weight: 600; color: var(--text-muted);
+  white-space: nowrap; background: var(--bg-alt); padding: 5px 14px; border-radius: 8px; flex-shrink: 0;
+}
+.exp-details { max-height: 0; overflow: hidden; transition: max-height .5s ease, opacity .35s; opacity: 0; }
+.exp-card.open .exp-details { max-height: 800px; opacity: 1; }
+.exp-bullets { list-style: none; padding: 16px 0 0 62px; }
+.exp-bullets li { position: relative; padding: 5px 0 5px 20px; font-size: .88rem; color: var(--text-muted); line-height: 1.7; }
+.exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.exp-toggle { display: block; padding: 8px 0 0 62px; font-size: .78rem; color: var(--accent); font-weight: 600; }
+
+/* ── PIE CHART ── */
+.chart-container { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 60px; margin-top: 10px; }
+.pie-svg { width: 280px; height: 280px; }
+.pie-svg .slice { transition: transform .3s ease, filter .3s; transform-origin: 140px 140px; cursor: pointer; }
+.pie-svg .slice:hover { transform: scale(1.06); filter: brightness(1.08) drop-shadow(0 4px 10px rgba(0,0,0,.12)); }
+.legend { display: flex; flex-direction: column; gap: 16px; }
+.legend-row { display: flex; align-items: center; gap: 12px; }
+.legend-swatch { width: 16px; height: 16px; border-radius: 5px; flex-shrink: 0; }
+.legend-label { font-size: .9rem; font-weight: 500; }
+.legend-val { margin-left: auto; padding-left: 16px; font-size: .85rem; font-weight: 700; color: var(--accent); }
+.chart-stats { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 48px; justify-content: center; }
+.chart-stat {
+  text-align: center; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px 30px; min-width: 140px; transition: box-shadow .25s;
+}
+.section:nth-child(even) .chart-stat { background: #fff; }
+.chart-stat:hover { box-shadow: var(--card-shadow); }
+.chart-stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+.chart-stat-label { font-size: .75rem; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+
+/* ── EDUCATION ── */
+.edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-bottom: 40px; }
+.edu-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 30px; transition: box-shadow .25s; }
+.section:nth-child(even) .edu-card { background: #fff; }
+.edu-card:hover { box-shadow: var(--card-shadow); }
+.edu-degree { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+.edu-school { font-size: .9rem; color: var(--text-muted); }
+.edu-year { display: inline-block; margin-top: 10px; font-size: .78rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 6px; }
+
+/* ── HOBBIES GRID ── */
+.hobbies-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.hobby-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+  padding: 24px; display: flex; align-items: flex-start; gap: 14px; transition: box-shadow .25s;
+}
+.section:nth-child(even) .hobby-card { background: #fff; }
+.hobby-card:hover { box-shadow: var(--card-shadow); }
+.hobby-icon { font-size: 1.6rem; flex-shrink: 0; }
+.hobby-title { font-weight: 700; font-size: .95rem; margin-bottom: 4px; }
+.hobby-desc { font-size: .85rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ── CONTACT ── */
+.contact-text { font-size: 1.05rem; color: var(--text-muted); max-width: 560px; line-height: 1.8; margin-bottom: 36px; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.contact-card {
+  display: flex; align-items: center; gap: 14px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px;
+  transition: border-color .2s, box-shadow .25s;
+}
+.section:nth-child(even) .contact-card { background: #fff; }
+.contact-card:hover { border-color: var(--accent); box-shadow: var(--card-shadow); }
+.c-icon { font-size: 1.3rem; flex-shrink: 0; }
+.c-label { font-size: .72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; font-weight: 500; }
+.c-value { font-size: .9rem; font-weight: 600; margin-top: 1px; }
+
+/* ── FOOTER ── */
+.footer { text-align: center; padding: 32px 20px; font-size: .8rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open {
+    display: flex; flex-direction: column; position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0; background: #fff;
+    z-index: 105; align-items: center; justify-content: center; gap: 28px;
+  }
+  .nav-links.open a { font-size: 1.2rem; }
+  .hero-stats { gap: 28px; flex-wrap: wrap; }
+  .exp-date { margin-left: 0; margin-top: 8px; }
+  .exp-top { flex-wrap: wrap; }
+  .exp-bullets { padding-left: 20px; }
+  .exp-toggle { padding-left: 20px; }
+  .chart-container { gap: 30px; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 2.2rem; }
+  .hero-stats { gap: 20px; }
+  .stat-num { font-size: 1.8rem; }
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="nav" id="navbar">
+  <a href="#home" class="nav-logo">SF.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#domains">Domains</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="mailto:samfernand99@gmail.com" class="nav-cta">Hire Me →</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <p class="hero-tag">MMS – Human Resources · XIMR Mumbai</p>
+    <h1><span>Samantha</span> <span>Fernandes</span></h1>
+    <p class="hero-sub">HR professional with 3+ years of experience across operations, talent acquisition, L&D consulting, and compliance — building people processes that actually work.</p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-primary">View Experience ↓</a>
+      <a href="mailto:samfernand99@gmail.com" class="btn-secondary">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">5</div><div class="stat-label">Organizations</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Entities Managed</div></div>
+      <div><div class="stat-num">2</div><div class="stat-label">Published Books</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="section" id="about">
+  <div class="section-inner reveal">
+    <p class="section-tag">01 — About</p>
+    <h2 class="section-title">Who <em>I am</em></h2>
+    <p class="about-text">
+      I'm <strong>Samantha Fernandes</strong>, an HR professional based in Thane West, Mumbai, with hands-on experience spanning <strong>HR operations</strong>, <strong>payroll validation</strong>, <strong>statutory compliance</strong>, and <strong>employee lifecycle management</strong>. At Old Bridge Asset Management, I single-handedly supported HR across three legal entities (~30–35 employees), from onboarding to exit.
+    </p>
+    <p class="about-text">
+      Before that, I worked as a <strong>Principal Consultant at Nyra Leadership Consulting</strong>, developing L&D content for clients like <strong>Citius Tech, Britannia, ITC, and Nuvama</strong>. I also did a <strong>Talent Acquisition stint at CRISIL</strong> and interned at <strong>HPCL</strong> and <strong>Capgemini</strong>. Outside of work, I'm a published poet with two books to my name.
+    </p>
+    <p class="stack-label">Core Competencies</p>
+    <div class="tags">
+      <span class="tag">HR Operations</span><span class="tag">End-to-End Onboarding</span>
+      <span class="tag">HRIS (Quikchex)</span><span class="tag">Payroll Validation</span>
+      <span class="tag">Background Verification</span><span class="tag">Insurance & Benefits</span>
+      <span class="tag">Employee Lifecycle</span><span class="tag">Statutory Compliance</span>
+      <span class="tag">Training Coordination</span><span class="tag">Personnel Records</span>
+      <span class="tag">MS Office & Canva</span><span class="tag">Employee Engagement</span>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><span class="info-icon">🎓</span><div><div class="info-label">Degree</div><div class="info-value">MMS – HR, XIMR</div></div></div>
+      <div class="info-card"><span class="info-icon">📍</span><div><div class="info-label">Location</div><div class="info-value">Thane West, Maharashtra</div></div></div>
+      <div class="info-card"><span class="info-icon">📧</span><div><div class="info-label">Email</div><div class="info-value">samfernand99@gmail.com</div></div></div>
+      <div class="info-card"><span class="info-icon">📱</span><div><div class="info-label">Phone</div><div class="info-value">+91 7045 532 392</div></div></div>
+      <div class="info-card"><span class="info-icon">🔗</span><div><div class="info-label">LinkedIn</div><div class="info-value">samantha19</div></div></div>
+      <div class="info-card"><span class="info-icon">✈️</span><div><div class="info-label">Open To Relocate</div><div class="info-value">Pune</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section class="section" id="experience">
+  <div class="section-inner reveal">
+    <p class="section-tag">02 — Experience</p>
+    <h2 class="section-title">Where I've <em>contributed</em></h2>
+
+    <div class="exp-card" onclick="this.classList.toggle('open'); this.querySelector('.exp-toggle').textContent = this.classList.contains('open') ? '▾ Click to collapse' : '▸ Click to expand'">
+      <div class="exp-top">
+        <div class="icon-circle">🏢</div>
+        <div><div class="exp-role">Associate – HR & Support Services</div><div class="exp-meta">Old Bridge Asset Management Pvt. Ltd. · 3 entities · ~30–35 employees</div></div>
+        <span class="exp-date">Feb 2025 – Mar 2026</span>
+      </div>
+      <span class="exp-toggle">▸ Click to expand</span>
+      <div class="exp-details"><ul class="exp-bullets">
+        <li>Managed end-to-end employee lifecycle across three legal entities — onboarding, induction coordination (IT, Admin, Compliance), background verification, and exit formalities.</li>
+        <li>Owned BGV process using ONGRID portal — initiating checks, resolving insufficiencies, reviewing vendor invoices; supported vendor agreement finalization at a discounted rate with CFO and Company Secretary.</li>
+        <li>Administered Quikchex HRMS for employee master data, attendance, and leave records; performed routine data maintenance and periodic reconciliations.</li>
+        <li>Validated monthly payroll files — reviewing salary & variance reports, flagging discrepancies, coordinating rectifications with payroll vendor, confirming accuracy to Finance ahead of CFO approval.</li>
+        <li>Supported salary restructuring (40% vs. 50% base pay) per new Labour Code — prepared comparison statements, built management presentation, coordinated rollout to all employees.</li>
+        <li>Employee-facing point of contact for insurance — additions, deletions, renewals, and claims follow-up with broker.</li>
+        <li>Supported statutory compliance filings across three entities — seven annual filings including Employment Exchange Act, Statutory Bonus Act, Maternity Benefits Act, and Payment of Minimum Wages Act.</li>
+        <li>Executed transition of leave management from Calendar Year to Financial Year in Quikchex.</li>
+        <li>Coordinated the organization's first formal KRA-based appraisal cycle — templates, tracking, reminders, increment & bonus letters via mail merge.</li>
+        <li>Led transition from physical to digital personnel files; supported HR Policy documentation and festive engagement activities.</li>
+      </ul></div>
+    </div>
+
+    <div class="exp-card" onclick="this.classList.toggle('open'); this.querySelector('.exp-toggle').textContent = this.classList.contains('open') ? '▾ Click to collapse' : '▸ Click to expand'">
+      <div class="exp-top">
+        <div class="icon-circle">🎯</div>
+        <div><div class="exp-role">Principal Consultant</div><div class="exp-meta">Nyra Leadership Consulting</div></div>
+        <span class="exp-date">Feb 2024 – Jan 2025</span>
+      </div>
+      <span class="exp-toggle">▸ Click to expand</span>
+      <div class="exp-details"><ul class="exp-bullets">
+        <li>Assisted in training needs analysis through focus groups and stakeholder consultations; contributed to customized learning modules for Citius Tech, Britannia, ITC, and Nuvama.</li>
+        <li>Researched and developed workshop content, scripts, and facilitation material on DEI, leadership, communication, negotiation, and generational dynamics.</li>
+        <li>Designed assessment center exercises — one-to-one role plays, multi-actor scenarios, case studies — with inference tools for structured feedback reports.</li>
+        <li>Supported delivery of experiential learning workshops (Lost Dutchman's Goldmine, Rube Goldberg, Pyramid Building), managing event logistics and AV coordination.</li>
+      </ul></div>
+    </div>
+
+    <div class="exp-card" onclick="this.classList.toggle('open'); this.querySelector('.exp-toggle').textContent = this.classList.contains('open') ? '▾ Click to collapse' : '▸ Click to expand'">
+      <div class="exp-top">
+        <div class="icon-circle">📊</div>
+        <div><div class="exp-role">Management Trainee – Talent Acquisition</div><div class="exp-meta">CRISIL Ltd. · Ratings Division</div></div>
+        <span class="exp-date">Apr 2023 – Jan 2024</span>
+      </div>
+      <span class="exp-toggle">▸ Click to expand</span>
+      <div class="exp-details"><ul class="exp-bullets">
+        <li>Managed end-to-end recruitment for the Ratings division — sourcing via Naukri, iimjobs, Zwayam ATS, coordinating with external vendors, liaising with business stakeholders, and supporting campus hiring.</li>
+      </ul></div>
+    </div>
+
+    <div class="exp-card" onclick="this.classList.toggle('open'); this.querySelector('.exp-toggle').textContent = this.classList.contains('open') ? '▾ Click to collapse' : '▸ Click to expand'">
+      <div class="exp-top">
+        <div class="icon-circle">⛽</div>
+        <div><div class="exp-role">Summer Intern – HR</div><div class="exp-meta">Hindustan Petroleum Corporation Ltd. (HPCL)</div></div>
+        <span class="exp-date">May 2022 – Jun 2022</span>
+      </div>
+      <span class="exp-toggle">▸ Click to expand</span>
+      <div class="exp-details"><ul class="exp-bullets">
+        <li>Designed and conducted a Training Needs Analysis using a self-assessment questionnaire to evaluate technical competencies, identify skill gaps, and develop targeted training recommendations.</li>
+      </ul></div>
+    </div>
+
+    <div class="exp-card" onclick="this.classList.toggle('open'); this.querySelector('.exp-toggle').textContent = this.classList.contains('open') ? '▾ Click to collapse' : '▸ Click to expand'">
+      <div class="exp-top">
+        <div class="icon-circle">💻</div>
+        <div><div class="exp-role">Intern – HR Shared Services</div><div class="exp-meta">Capgemini Technology Services India Ltd.</div></div>
+        <span class="exp-date">Jul 2021 – Jan 2022</span>
+      </div>
+      <span class="exp-toggle">▸ Click to expand</span>
+      <div class="exp-details"><ul class="exp-bullets">
+        <li>Managed employee queries on PF and Gratuity within HR Shared Services, leveraging standardized responses to maintain SLA compliance and process consistency.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DOMAIN SPLIT ═══ -->
+<section class="section" id="domains">
+  <div class="section-inner reveal">
+    <p class="section-tag">03 — Domain Split</p>
+    <h2 class="section-title">Experience by <em>domain</em></h2>
+    <div class="chart-container">
+      <svg class="pie-svg" viewBox="0 0 280 280" id="pieChart"></svg>
+      <div class="legend" id="pieLegend"></div>
+    </div>
+    <div class="chart-stats">
+      <div class="chart-stat"><div class="chart-stat-num">37</div><div class="chart-stat-label">Total Months</div></div>
+      <div class="chart-stat"><div class="chart-stat-num">5</div><div class="chart-stat-label">Domains Covered</div></div>
+      <div class="chart-stat"><div class="chart-stat-num">5</div><div class="chart-stat-label">Organizations</div></div>
+      <div class="chart-stat"><div class="chart-stat-num">38%</div><div class="chart-stat-label">HR Ops Focus</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EDUCATION ═══ -->
+<section class="section" id="education">
+  <div class="section-inner reveal">
+    <p class="section-tag">04 — Education</p>
+    <h2 class="section-title">Where I <em>learned</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Masters in Management Studies – HR</div>
+        <div class="edu-school">Xavier Institute of Management and Research (XIMR)</div>
+        <span class="edu-year">May 2023</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor of Commerce</div>
+        <div class="edu-school">St. Andrew's College of Science, Commerce & Arts, Bandra</div>
+        <span class="edu-year">October 2020</span>
+      </div>
+    </div>
+    <p class="section-tag" style="margin-top:40px;">Publications</p>
+    <div class="hobbies-grid" style="margin-top:16px;">
+      <div class="hobby-card">
+        <span class="hobby-icon">📖</span>
+        <div><div class="hobby-title">March Mayhem</div><div class="hobby-desc">An anthology of poetries co-authored with other writers.</div></div>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-icon">✍️</span>
+        <div><div class="hobby-title">Poetry in the Grind</div><div class="hobby-desc">A solo collection of 21 poems via BookLeaf Publishing's 21-day challenge. Available on Flipkart & Amazon.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="section" id="contact">
+  <div class="section-inner reveal">
+    <p class="section-tag">05 — Contact</p>
+    <h2 class="section-title">Let's <em>connect</em></h2>
+    <p class="contact-text">Open to opportunities in HR Operations, People Strategy, and Employee Experience roles. Based in Thane West and open to relocating to Pune. Drop a message — I'd love to hear from you.</p>
+    <div class="contact-grid">
+      <a href="mailto:samfernand99@gmail.com" class="contact-card"><span class="c-icon">✉️</span><div><div class="c-label">Email</div><div class="c-value">samfernand99@gmail.com</div></div></a>
+      <a href="tel:+917045532392" class="contact-card"><span class="c-icon">📞</span><div><div class="c-label">Phone</div><div class="c-value">+91 7045 532 392</div></div></a>
+      <a href="https://linkedin.com/in/samantha19" target="_blank" class="contact-card"><span class="c-icon">💼</span><div><div class="c-label">LinkedIn</div><div class="c-value">linkedin.com/in/samantha19</div></div></a>
+      <a href="https://wa.me/917045532392" class="contact-card"><span class="c-icon">💬</span><div><div class="c-label">WhatsApp</div><div class="c-value">+91 7045 532 392</div></div></a>
+    </div>
+    <div class="hobbies-grid" style="margin-top:40px;">
+      <div class="hobby-card"><span class="hobby-icon">✍️</span><div><div class="hobby-title">Creative Writing</div><div class="hobby-desc">Published poet — two books available on Flipkart and Amazon.</div></div></div>
+      <div class="hobby-card"><span class="hobby-icon">📚</span><div><div class="hobby-title">Continuous Learner</div><div class="hobby-desc">Always exploring new HR tech, compliance updates, and leadership frameworks.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">© 2026 Samantha Fernandes. All rights reserved. &nbsp;·&nbsp; Built with ♥</footer>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Hamburger
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Active nav
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+});
+
+// Pie chart
+const data = [
+  { label: 'HR Operations & HRIS',      months: 14, color: '#c0392b' },
+  { label: 'L&D / Training Consulting', months: 12, color: '#2980b9' },
+  { label: 'Talent Acquisition',        months: 10, color: '#27ae60' },
+  { label: 'HR Shared Services',        months: 7,  color: '#f39c12' },
+  { label: 'Training Needs Analysis',   months: 2,  color: '#8e44ad' },
+];
+const total = data.reduce((s, d) => s + d.months, 0);
+const cx = 140, cy = 140, r = 120;
+let angle = -Math.PI / 2;
+const svg = document.getElementById('pieChart');
+const leg = document.getElementById('pieLegend');
+
+data.forEach(d => {
+  const a = (d.months / total) * 2 * Math.PI;
+  const x1 = cx + r * Math.cos(angle), y1 = cy + r * Math.sin(angle);
+  const x2 = cx + r * Math.cos(angle + a), y2 = cy + r * Math.sin(angle + a);
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', `M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${a > Math.PI ? 1 : 0} 1 ${x2},${y2} Z`);
+  p.setAttribute('fill', d.color);
+  p.setAttribute('class', 'slice');
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+  t.textContent = `${d.label}: ${d.months} mo (${Math.round(d.months/total*100)}%)`;
+  p.appendChild(t); svg.appendChild(p);
+  angle += a;
+
+  const row = document.createElement('div');
+  row.className = 'legend-row';
+  row.innerHTML = `<span class="legend-swatch" style="background:${d.color}"></span><span class="legend-label">${d.label}</span><span class="legend-val">${d.months} mo · ${Math.round(d.months/total*100)}%</span>`;
+  leg.appendChild(row);
+});
+</script>
+</body>
+</html>
